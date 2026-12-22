@@ -33,15 +33,15 @@ Telegram Userbot на Python — управляет перепиской от и
 1. Клонируйте репозиторий:
 
    ```bash
-   git clone https://github.com/<ваш-логин>/gno4yy-userbot.git
-   cd gno4yy-userbot
+   git clone https://github.com/Gno4yy/Gno4yy_Userbot.git
+   cd Gno4yy_Userbot
    ```
 
 2. Создайте и активируйте виртуальное окружение:
 
    ```bash
-   py -3.12 -m venv venv 
-   # Windows: venv\Scripts\activate 
+   py -3.12 -m venv venv
+   # Windows: venv\Scripts\activate
    # macOS/Linux: source venv/bin/activate
    ```
 
@@ -64,7 +64,7 @@ Telegram Userbot на Python — управляет перепиской от и
 ## Структура проекта
 
 ```
-gno4yy-userbot/
+Gno4yy_Userbot/
 ├── bot.py              # основной код
 ├── requirements.txt    # telethon>=1.46.0
 ├── .gitignore          # исключает *.session, *.session-journal, venv/, __pycache__/, .env
