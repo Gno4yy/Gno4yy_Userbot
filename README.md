@@ -40,8 +40,8 @@ Telegram Userbot на Python — управляет перепиской от и
 2. Создайте и активируйте виртуальное окружение:
 
    ```bash
-   py -3.12 -m venv venv
-   # Windows: venv\Scriptsctivate
+   py -3.12 -m venv venv 
+   # Windows: venv\Scripts\activate 
    # macOS/Linux: source venv/bin/activate
    ```
 
