@@ -12,16 +12,17 @@ from telethon.tl.functions.messages import DeleteMessagesRequest
 
 # ---------- Конфиг ----------
 
-API_ID = int(os.getenv("API_ID", "1234567"))               # <-- вставьте свой
-API_HASH = os.getenv("API_HASH", "your_api_hash")          # <-- вставьте свой
+API_ID = int(os.getenv("API_ID", "1234567"))               # <-- вставьте свой API_ID
+API_HASH = os.getenv("API_HASH", "your_api_hash")          # <-- вставьте свой API_HASH
 SESSION = "userbot_session"
 
-# ID пользователей, которым разрешены команды
+# ID пользователей, которым разрешены команды.
+# Узнать свой ID: @userinfobot в Telegram
 ALLOWED_USERS = {
     123456789,  # <-- замените на свой user_id
 }
 
-# ID чатов, где разрешены команды. Пустое множество = везде.
+# ID чатов, где разрешены команды. Пустое множество = разрешено везде.
 ALLOWED_CHATS = set()
 
 MUTES_FILE = Path("mutes.json")
@@ -51,7 +52,7 @@ mutes: Dict[tuple, MuteState] = {}
 nomutes: Dict[tuple, NoMuteState] = {}
 
 
-# ---------- Персистентность ----------
+# ---------- Персистентность мутов ----------
 
 def save_mutes():
     data = {}
@@ -302,10 +303,8 @@ async def delete_muted(event):
     if not event.sender_id:
         return
 
-    if event.out:
-        return
-
-    if event.raw_text and event.raw_text.strip().startswith("."):
+    # Не трогаем свои исходящие сообщения и команды разрешённых пользователей
+    if event.out or event.sender_id in ALLOWED_USERS:
         return
 
     key = (event.chat_id, event.sender_id)
