@@ -36,8 +36,8 @@
 1. Клонируйте репозиторий
 
    ```bash
-   git clone https://github.com/ваш-ник/gno4yy-bot.git
-   cd gno4yy-bot
+   git clone https://github.com/Gno4yy/Gno4yy_Userbot.git
+   cd Gno4yy_Userbot
    ```
 
 2. Создайте виртуальное окружение
